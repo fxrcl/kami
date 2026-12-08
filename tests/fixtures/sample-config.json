@@ -1,0 +1,549 @@
+{
+  "dns": {
+    "disableCache": false,
+    "queryStrategy": "UseIPv4",
+    "servers": [
+      {
+        "address": "203.0.113.10",
+        "domains": [
+          "regexp:.*\\.ru$",
+          "regexp:.*\\.su$",
+          "regexp:.*\\.рф$",
+          "regexp:.*\\.xn--p1ai$",
+          "domain:vk.com",
+          "domain:userapi.com",
+          "domain:mycdn.me",
+          "domain:my.com",
+          "domain:mradx.net",
+          "domain:yandex.net",
+          "domain:yastatic.net",
+          "domain:yandexcloud.net"
+        ],
+        "port": 53,
+        "skipFallback": true
+      },
+      "https://1.1.1.1/dns-query",
+      "1.1.1.1"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "00000000-0000-4000-8000-000000000000",
+        "udp": true
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true,
+        "routeOnly": false
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {
+        "udp": true
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true,
+        "routeOnly": false
+      },
+      "tag": "http"
+    }
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "meta": {
+    "serverDescription": "Германия"
+  },
+  "observatory": {
+    "enableConcurrency": true,
+    "probeInterval": "15s",
+    "probeUrl": "http://198.18.0.1:8080/generate_204",
+    "subjectSelector": [
+      "rt",
+      "frag"
+    ]
+  },
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server1.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "proxy"
+    },
+    {
+      "protocol": "hysteria",
+      "settings": {
+        "address": "server3.example.net",
+        "port": 443,
+        "version": 2
+      },
+      "streamSettings": {
+        "finalmask": {
+          "quicParams": {
+            "keepAlivePeriod": 10
+          }
+        },
+        "hysteriaSettings": {
+          "auth": "00000000-0000-4000-8000-000000000000",
+          "version": 2
+        },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h3"
+          ],
+          "fingerprint": "firefox",
+          "serverName": "server3.example.net"
+        }
+      },
+      "tag": "hy2"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server1.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server4.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-2"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server5.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-3"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server6.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-4"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server7.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-5"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "203.0.113.17",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-6"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "203.0.113.17",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "rt-7"
+    },
+    {
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "server4.example.net",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "flow": "xtls-rprx-vision",
+                "id": "00000000-0000-4000-8000-000000000000"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "settings": {
+                "interval": "10-20",
+                "length": "10-20",
+                "packets": "tlshello"
+              },
+              "type": "fragment"
+            }
+          ]
+        },
+        "network": "tcp",
+        "realitySettings": {
+          "fingerprint": "qq",
+          "publicKey": "z1GVarE_hQga01JLTZJFVyLuvbu4PTxessv3vSPHsac",
+          "serverName": "server2.example.net",
+          "shortId": "0123ab"
+        },
+        "security": "reality",
+        "tcpSettings": {}
+      },
+      "tag": "frag"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "AsIs"
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    },
+    {
+      "protocol": "loopback",
+      "settings": {
+        "inboundTag": "fb-frag-in"
+      },
+      "tag": "fb-frag-loopback"
+    }
+  ],
+  "remarks": "🇩🇪 Франкфурт ⚡",
+  "routing": {
+    "balancers": [
+      {
+        "fallbackTag": "fb-frag-loopback",
+        "selector": [
+          "rt"
+        ],
+        "strategy": {
+          "type": "random"
+        },
+        "tag": "balancer-main"
+      },
+      {
+        "fallbackTag": "hy2",
+        "selector": [
+          "frag"
+        ],
+        "strategy": {
+          "type": "random"
+        },
+        "tag": "balancer-frag"
+      }
+    ],
+    "domainMatcher": "hybrid",
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "balancerTag": "balancer-frag",
+        "inboundTag": [
+          "fb-frag-in"
+        ],
+        "type": "field"
+      },
+      {
+        "ip": [
+          "198.18.0.1"
+        ],
+        "outboundTag": "proxy",
+        "port": "8080",
+        "type": "field"
+      },
+      {
+        "outboundTag": "block",
+        "protocol": [
+          "bittorrent"
+        ],
+        "ruleTag": "block-bittorrent",
+        "type": "field"
+      },
+      {
+        "domain": [
+          "domain:mtalk.google.com",
+          "domain:push.apple.com",
+          "domain:api.push.apple.com",
+          "domain:push-apple.com.akadns.net"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "direct-push",
+        "type": "field"
+      },
+      {
+        "domain": [
+          "regexp:.*\\.ru$",
+          "regexp:.*\\.su$",
+          "regexp:.*\\.рф$",
+          "regexp:.*\\.xn--p1ai$",
+          "yandex.cloud",
+          "domain:vk.com",
+          "domain:vk.me",
+          "domain:provider.example",
+          "domain:vk.cc",
+          "domain:vk.link",
+          "domain:vkuser.net",
+          "domain:vkuseraudio.net",
+          "domain:vkuservideo.net",
+          "domain:vk-cdn.net",
+          "domain:vk-cdn.me",
+          "domain:vk-apps.com",
+          "domain:userapi.com",
+          "domain:my.com",
+          "domain:capi.my.com",
+          "domain:mycdn.me",
+          "domain:mradx.net",
+          "domain:mytarget.com",
+          "domain:mytracker.com",
+          "domain:mytrackerapi.com",
+          "domain:icq.com",
+          "domain:icq.net",
+          "domain:icq.im",
+          "domain:myicq.com",
+          "domain:tamtam.chat",
+          "domain:yandex.com",
+          "domain:yandex.net",
+          "domain:yandex.by",
+          "domain:yandex.kz",
+          "domain:ya.cc",
+          "domain:yadi.sk",
+          "domain:yastatic.net",
+          "domain:yandexcloud.net",
+          "domain:yandexadexchange.net",
+          "domain:ozon.st",
+          "domain:ozoncloud.net",
+          "domain:ozonusercontent.com",
+          "domain:wbstatic.net",
+          "domain:megamarket.tech",
+          "domain:2gis.com",
+          "domain:cian.com",
+          "domain:interfax.com",
+          "domain:gett.com",
+          "domain:maps.me",
+          "domain:premier.one",
+          "domain:okko.tv",
+          "domain:more.tv",
+          "domain:megogo.net",
+          "domain:avito.st",
+          "domain:yappy.media",
+          "domain:mediascope.net",
+          "domain:appsflyersdk.com",
+          "domain:alfa.me",
+          "domain:tbank-online.com",
+          "domain:toloka.ai",
+          "domain:tvoe.live"
+        ],
+        "outboundTag": "direct",
+        "ruleTag": "direct-ru-domains",
+        "type": "field"
+      },
+      {
+        "balancerTag": "balancer-main",
+        "network": "tcp,udp",
+        "type": "field"
+      }
+    ]
+  }
+}

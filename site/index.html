@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kami — VPN по программам</title>
+<meta name="description" content="kami — VPN-клиент на Xray для Windows: свой сервер для каждой программы, сайты через VPN, лучший путь для игр.">
+<meta property="og:title" content="kami — VPN по программам">
+<meta property="og:description" content="Свой сервер для каждой программы. Всё остальное — напрямую.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#"><b>[K]</b> kami</a>
+  <nav class="top-nav">
+    <a href="#features">возможности</a>
+    <a href="#start">как начать</a>
+    <a class="js-download" href="#">[↓ скачать]</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="flower" aria-label="Анимация: цветок из символов распускается, его сдувает ветром, и из семечка вырастает слово kami"></canvas>
+  <div class="hero-text" id="hero-text">
+    <h1>Свой VPN-сервер для каждой программы.<br>Всё остальное — напрямую.</h1>
+    <div class="hero-actions">
+      <a class="btn solid js-download" href="#">[ скачать kami.exe ]</a>
+      <a class="btn" href="#features">[ как это работает ↓ ]</a>
+    </div>
+    <p class="meta"><span class="js-version">v1.1</span> │ windows 10/11 x64 │ <span class="js-size">47 МБ</span> │ бесплатно</p>
+  </div>
+  <button class="replay" id="replay" type="button" title="Показать анимацию ещё раз">[▶]</button>
+</section>
+
+<main id="features">
+
+  <!-- 1. программы -->
+  <section class="feature">
+    <div class="feature-text">
+      <h2 class="rule">программы</h2>
+      <p class="lead">Chrome — через Франкфурт, Telegram — через Вену, игры — напрямую. Каждой открытой программе выбираете сервер из подписки в один клик.</p>
+      <p>Работает как TUN-VPN: программам не нужны настройки прокси. Система и всё, что вы не выбрали, идут напрямую, без лишней задержки.</p>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-row"><span class="ico">◍</span><div class="mtext"><b>chrome</b><i>YouTube — Google Chrome</i></div><span class="chip on">[<img src="assets/flags/de.svg" alt="">Франкфурт ▾]</span></div>
+      <div class="mock-row"><span class="ico">✈</span><div class="mtext"><b>telegram</b><i>Избранное</i></div><span class="chip on">[<img src="assets/flags/at.svg" alt="">Вена ▾]</span></div>
+      <div class="mock-row"><span class="ico">▣</span><div class="mtext"><b>steam</b><i>Steam</i></div><span class="chip">[ напрямую ▾]</span></div>
+      <div class="mock-row"><span class="ico">≡</span><div class="mtext"><b>discord</b><i>#general</i></div><span class="chip">[ напрямую ▾]</span></div>
+    </div>
+  </section>
+
+  <!-- 2. консоли -->
+  <section class="feature flip">
+    <div class="feature-text">
+      <h2 class="rule">консоли и claude code</h2>
+      <p class="lead">Включили VPN для PowerShell — через него пойдёт всё, что вы из неё запускаете: Claude Code, git, curl, python.</p>
+      <p>kami следит за деревом процессов и подхватывает новые программы на лету, без обрыва соединения. Отключается одной галочкой в настройках.</p>
+    </div>
+    <pre class="mock tree" aria-hidden="true"><span class="d">$</span> claude
+<b>powershell.exe</b>      <span class="tag on">[Франкфурт]</span>
+ └─ claude.exe      <span class="tag inh">[↳ Франкфурт]</span>
+     └─ node.exe    <span class="tag inh">[↳ Франкфурт]</span>
+ └─ git.exe         <span class="tag inh">[↳ Франкфурт]</span>
+<b>chrome.exe</b>          <span class="tag">[ напрямую ]</span></pre>
+  </section>
+
+  <!-- 3. сайты -->
+  <section class="feature">
+    <div class="feature-text">
+      <h2 class="rule">сайты</h2>
+      <p class="lead">Вставьте ссылку на сайт — он пойдёт через VPN вместе со всем, что подгружает. Или заблокируйте его, пока VPN включён.</p>
+      <p>Для YouTube это 178 доменов: превью с ytimg.com, видео с googlevideo.com, аватарки с ggpht.com. kami знает группы доменов сотен сервисов: Discord, Instagram, ChatGPT, Claude и других.</p>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-input">&gt; https://www.youtube.com/watch?v=…<span class="caret">▌</span></div>
+      <div class="mock-row"><span class="ico">@</span><div class="mtext"><b>youtube.com</b><i>+ группа youtube: ytimg.com, youtu.be, ggpht.com и ещё 172</i></div><span class="chip on">[<img src="assets/flags/nl.svg" alt="">Амстердам ▾]</span></div>
+      <div class="mock-row"><span class="ico bad">⊘</span><div class="mtext"><b>tracker.example</b><i>только этот домен и его поддомены</i></div><span class="chip bad">[⊘ блок]</span></div>
+    </div>
+  </section>
+
+  <!-- 4. игры -->
+  <section class="feature flip game">
+    <div class="feature-text">
+      <h2 class="rule">лучший путь для игр</h2>
+      <p class="lead">Выберите для игры <b class="glow">⚡ авто</b> — kami замерит пинг до игрового сервера напрямую и через каждый ваш сервер и пустит игру самым быстрым путём.</p>
+      <p>Сделано в первую очередь для CS2. Если напрямую быстрее, kami так и оставит: лишний промежуточный сервер без выгоды не нужен. Текущий матч не прерывается — новый путь действует со следующего подключения.</p>
+    </div>
+    <div class="mock pingbox" aria-hidden="true">
+      <div class="ping-head">⚡ Epidemics · 142.132.134.89:27015</div>
+      <div class="bar"><span class="lbl">Gaming #2</span><span class="fill best" style="--w:29%"></span><span class="ms">58 мс</span></div>
+      <div class="bar"><span class="lbl">Gaming #4</span><span class="fill" style="--w:32%"></span><span class="ms">63 мс</span></div>
+      <div class="bar"><span class="lbl">Франкфурт</span><span class="fill" style="--w:36%"></span><span class="ms">71 мс</span></div>
+      <div class="bar"><span class="lbl">напрямую</span><span class="fill slow" style="--w:60%"></span><span class="ms">120 мс</span></div>
+      <div class="ping-foot">→ выбран <b>Gaming #2</b>, на 62 мс быстрее</div>
+    </div>
+  </section>
+
+  <!-- 5. весь пк + остальное -->
+  <section class="feature small">
+    <h2 class="rule">и ещё</h2>
+    <div class="grid">
+      <div class="cell"><h3>[/ весь пк \]</h3><p>Одна кнопка внизу окна пускает через VPN весь компьютер, включая DNS: запросы мимо туннеля блокируются, пока VPN включён.</p></div>
+      <div class="cell"><h3>подписка по ссылке</h3><p>Как в Happ: вставляете ссылку провайдера. Понимает JSON-конфиги Xray и ссылки vless, trojan, vmess, ss. Обновляется сама и сохраняется между запусками.</p></div>
+      <div class="cell"><h3>[ping]</h3><p>Реальная задержка через каждый сервер: запрос проходит через сам сервер, а не просто «стучится» в его порт.</p></div>
+      <div class="cell"><h3>дружит с zapret</h3><p>Если запущен zapret, сайты из его списков kami пускает напрямую — их обрабатывает zapret. А сам zapret можно привязать к сетевой карте, чтобы он не мешал туннелю.</p></div>
+      <div class="cell"><h3>в трее</h3><p>Крестик сворачивает окно в трей — VPN продолжает работать в фоне.</p></div>
+      <div class="cell"><h3>IPv6 без сюрпризов</h3><p>Если у провайдера нет IPv6, туннель работает только по IPv4 — сайты не «зависают» на IPv6-адресах.</p></div>
+    </div>
+  </section>
+
+  <!-- как начать: это и правда последовательность -->
+  <section class="feature start" id="start">
+    <h2 class="rule">как начать</h2>
+    <ol class="steps">
+      <li><b>скачайте kami.exe</b> и запустите. Нужны права администратора — без них Windows не даст создать VPN-адаптер.</li>
+      <li><b>вставьте ссылку на подписку</b> вашего VPN-провайдера. Серверы с флагами появятся слева.</li>
+      <li><b>выберите сервер программе</b> — нажмите [ напрямую ▾] рядом с ней. Всё.</li>
+    </ol>
+    <p class="note">Windows может показать «Система Windows защитила ваш компьютер»: kami пока не подписан сертификатом разработчика. Нажмите «Подробнее» → «Выполнить в любом случае».</p>
+    <div class="hero-actions center">
+      <a class="btn solid js-download" href="#">[ скачать kami.exe ]</a>
+    </div>
+    <p class="meta center"><span class="js-version">v1.1</span> │ windows 10/11 x64 │ <span class="js-size">47 МБ</span></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span><b>[K]</b> kami · на базе Xray-core</span>
+  <a class="js-repo" href="#">github</a>
+  <a class="author js-author" href="https://t.me/fxrcl">by fxrcl</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="flower.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

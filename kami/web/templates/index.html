@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Kami</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/logo-mark.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="app">
+  <aside class="side">
+    <header class="brand">
+      <span class="brand-name"><b>[K]</b> kami</span>
+      <button id="settings-btn" class="tbtn" type="button" title="Настройки">[≡]</button>
+    </header>
+    <div id="subs"></div>
+    <form id="add-form" class="add" hidden>
+      <input id="add-url" type="url" placeholder="ссылка на подписку" required autocomplete="off">
+      <button class="tbtn solid" type="submit">[ добавить ]</button>
+    </form>
+    <button id="add-toggle" class="tbtn add-toggle" type="button">[+] подписка</button>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <nav class="tabs rule" role="tablist">
+        <button class="tab on" type="button" data-tab="apps" role="tab" aria-selected="true">программы</button>
+        <button class="tab" type="button" data-tab="sites" role="tab" aria-selected="false">сайты</button>
+      </nav>
+      <input id="search" class="apps-only" type="search" placeholder="> найти" autocomplete="off">
+      <button id="show-all" class="tbtn apps-only" type="button" aria-pressed="false" title="Показать и фоновые процессы без окон">[ ] все процессы</button>
+    </header>
+    <div id="zapret-bar" class="notice" hidden>
+      <span>zapret обрабатывает и туннель Kami — YouTube и Discord через него могут ломаться.</span>
+      <button id="zapret-bind" class="tbtn solid" type="button" title="Добавит zapret ключ --wf-iface с номером сетевой карты и перезапустит его службу. Исходные параметры сохраняются — их можно вернуть в настройках.">[ держать zapret на сетевой карте ]</button>
+    </div>
+    <ul id="apps" class="apps"></ul>
+    <section id="sites-view" class="sites-view" hidden>
+      <form id="site-form" class="site-form">
+        <input id="site-url" type="text" placeholder="> вставьте ссылку на сайт: https://www.youtube.com/…" autocomplete="off" spellcheck="false">
+        <button id="site-vpn" class="tbtn solid" type="submit" title="Сайт и всё, что он подгружает, — через выбранный сервер">[+ через vpn]</button>
+        <button id="site-block" class="tbtn bordered" type="button" title="Сайт недоступен, пока VPN включён">[+ блокировать]</button>
+      </form>
+      <p class="err" id="site-err"></p>
+      <ul id="sites" class="apps"></ul>
+    </section>
+    <footer class="status">
+      <span id="status-text" class="status-text"></span>
+      <button id="global-btn" class="tbtn global" type="button"></button>
+    </footer>
+  </main>
+
+  <section id="empty" class="empty" hidden>
+    <div class="empty-mark">[K] kami</div>
+    <h2>вставьте ссылку на подписку</h2>
+    <p>Серверы из неё появятся слева, и каждой программе можно будет выбрать свой.</p>
+    <form id="first-form" class="add">
+      <input id="first-url" type="url" placeholder="https://…/sub/…" required autocomplete="off">
+      <button class="tbtn solid" type="submit">[ добавить ]</button>
+    </form>
+    <p class="err" id="first-err"></p>
+  </section>
+</div>
+
+<div id="picker" class="pop picker" hidden>
+  <input id="picker-search" type="search" placeholder="> сервер" autocomplete="off">
+  <ul id="picker-list"></ul>
+</div>
+
+<div id="settings" class="pop settings" hidden>
+  <div class="rule small">настройки</div>
+  <button id="opt-intro" class="tbtn opt" type="button" aria-pressed="true">[x] анимация при запуске</button>
+  <button id="opt-inherit" class="tbtn opt" type="button" aria-pressed="true">[x] программы из консоли (claude code и др.) — через её vpn</button>
+  <div id="zapret-opts" hidden>
+    <div class="rule small">zapret</div>
+    <button id="opt-zapret-direct" class="tbtn opt" type="button" aria-pressed="true"></button>
+    <button id="zapret-unbind" class="tbtn opt" type="button" hidden>[↺] вернуть исходные настройки zapret</button>
+  </div>
+  <button id="play-intro" class="tbtn opt" type="button">[▶] показать анимацию</button>
+  <a id="author" class="author" href="https://t.me/fxrcl">by fxrcl</a>
+</div>
+
+<script>window.KAMI_TOKEN = "{{ token }}"; window.KAMI_INTRO = {{ intro|yesno:"true,false" }};</script>
+<script src="/static/intro.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
